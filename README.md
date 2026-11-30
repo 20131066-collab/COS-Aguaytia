@@ -9,6 +9,7 @@ El stock de COS de 0 a 100 cm se modela con **Random Forest** en Google Earth En
 | Archivo | Descripción |
 |---|---|
 | `notebooks/COS_Aguaytia_modelo_final.ipynb` | Flujo completo en Google Colab: datos, predictores, LOOCV y modelo nulo, ajuste de hiperparámetros, intervalos de predicción al 90 %, comparación Bosque vs Área agropecuaria, modelo final, serie anual 2013–2025 sobre el área común, incertidumbre y exportación de mapas. |
+| `rothc/rothc_armonizar_2013.py` | Armonización temporal del COS (0–30 cm) al año 2013 con el modelo RothC. Lee `ROTHLISTO-1.csv` (suelos y aportes de C) y `ROTHLISTO-2.csv` (clima mensual), que no se publican, y genera `COS_armonizado_2013.csv`. |
 | `gee/extraer_mapbiomas_perfiles.js` | Script para el Code Editor de GEE que extrae la clase de MapBiomas en los perfiles de suelo. |
 | `datos/perfiles_PLANTILLA.csv` | Estructura (solo encabezados) del archivo de perfiles que usa el código. |
 
