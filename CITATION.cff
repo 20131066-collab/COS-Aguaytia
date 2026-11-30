@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usa este código, cítelo de la siguiente manera."
+title: "COS-Aguaytia: código para la estimación del carbono orgánico del suelo en la cuenca del Aguaytía mediante Random Forest"
+authors:
+  - family-names: "Pérez Mosquera"
+    given-names: "Diego Alberto"
+    affiliation: "Universidad Nacional Agraria La Molina"
+version: "1.0"
+date-released: "2026-11-30"
+license: MIT
+keywords:
+  - carbono orgánico del suelo
+  - Random Forest
+  - Google Earth Engine
+  - MapBiomas
+  - Aguaytía

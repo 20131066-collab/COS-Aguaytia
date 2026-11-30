@@ -1,0 +1,4 @@
+perfiles.csv
+*.tif
+salidas/
+.ipynb_checkpoints/
