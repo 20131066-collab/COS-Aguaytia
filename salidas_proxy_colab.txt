@@ -1,0 +1,411 @@
+Salidas de texto del cuaderno exploratorio de Colab (proxy.ipynb), fase exploratoria de la tesis.
+Los valores corresponden a una tabla preliminar de entrenamiento y NO coinciden con los del Capítulo IV.
+Se omitieron las tablas con valores individuales de los perfiles de suelo (celdas 28 y 39), que son datos de terceros.
+
+=== CELDA 2 (exec=1) :: import ee
+
+
+=== CELDA 4 (exec=2) :: # Definición de activos geográficos y de campo
+<IPython.core.display.HTML object>
+
+=== CELDA 6 (exec=3) :: imgBase = procesarLandsat(2013)
+<IPython.core.display.HTML object>
+
+=== CELDA 8 (exec=4) :: # Extraer las predicciones del modelo en las mismas muestras
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DE VALIDACIÓN MODELO 12V ===
+R² (Coeficiente de Determinación): 0.6717
+RMSE (Error Cuadrático Medio): 27.6100 MgC/ha
+MAE (Error Medio Absoluto): 20.9983 MgC/ha
+
+[IMAGEN PNG]
+
+=== CELDA 10 (exec=None) :: anos = list(range(2013, 2026))
+<IPython.core.display.HTML object>
+Iniciando el cálculo de estadísticas anuales espaciales...
+Año 2013 procesado.
+Año 2014 procesado.
+Año 2015 procesado.
+Año 2016 procesado.
+Año 2017 procesado.
+Año 2018 procesado.
+
+
+=== CELDA 12 (exec=None) :: # Cargar capa oficial de MapBiomas Perú Colección 4
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DE CARBONO POR COBERTURA MAPBIOMAS ===
+
+                                  count        mean      median        std  \
+Cobertura                                                                    
+Bosque Forestal                      20  173.028500  185.480003  42.839155   
+Cuerpos de Agua                       1  277.690002  277.690002        NaN   
+Mosaico de Agricultura y Pastura     18  173.108333  192.180000  52.721951   
+Otra cobertura / No clasificado       1  185.929993  185.929993        NaN   
+
+                                         min         max  
+Cobertura                                                 
+Bosque Forestal                    77.639999  246.020004  
+Cuerpos de Agua                   277.690002  277.690002  
+Mosaico de Agricultura y Pastura   57.529999  238.830002  
+Otra cobertura / No clasificado   185.929993  185.929993  
+
+=== CELDA 14 (exec=None) :: paleta_mb = {
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+[IMAGEN PNG]
+
+=== CELDA 16 (exec=None) :: socs_bosque = df_mb[df_mb['Cobertura'] == 'Bosque Forestal']['SOCS']
+<IPython.core.display.HTML object>
+ERROR: _IncompleteInputError: incomplete input (3481708429.py, line 10)
+
+=== CELDA 17 (exec=None) :: import ee
+<IPython.core.display.HTML object>
+
+=== CELDA 18 (exec=None) :: # 1. ÁREA DE ESTUDIO Y MUESTRAS DE SUELO
+<IPython.core.display.HTML object>
+
+=== CELDA 19 (exec=None) :: # 3. ENTRENAMIENTO DEL MODELO RANDOM FOREST
+<IPython.core.display.HTML object>
+
+=== CELDA 20 (exec=None) :: # --- NUEVO PROCESAMIENTO CON LAI Y SELECCIÓN DE BANDAS SIMPLIFICADAS ---
+<IPython.core.display.HTML object>
+
+=== CELDA 21 (exec=None) :: # --- EVALUACIÓN DE ESTADÍSTICOS DEL NUEVO MODELO SIMPLIFICADO ---
+<IPython.core.display.HTML object>
+WARNING:google_auth_httplib2:httplib2 transport does not support per-request timeout. Set the timeout when constructing the httplib2.Http instance.
+WARNING:google_auth_httplib2:httplib2 transport does not support per-request timeout. Set the timeout when constructing the httplib2.Http instance.
+
+=== ESTADÍSTICAS DE VALIDACIÓN (MODELO NUEVO: NIR, SWIR, NDVI, LAI) ===
+R² (Coeficiente de Determinación): 0.6568
+RMSE (Error Cuadrático Medio): 28.2299 MgC/ha
+MAE (Error Medio Absoluto): 21.7278 MgC/ha
+
+
+[IMAGEN PNG]
+
+=== CELDA 22 (exec=None) :: # 4. PREDICCIÓN ESPACIO-TEMPORAL Y EXTRACCIÓN DE ESTADÍSTICAS LOCALES CON PANDAS
+<IPython.core.display.HTML object>
+Iniciando el cálculo de estadísticas anuales (esto puede demorar unos minutos)... 
+Año 2013 procesado exitosamente.
+Año 2014 procesado exitosamente.
+Año 2015 procesado exitosamente.
+Año 2016 procesado exitosamente.
+Año 2017 procesado exitosamente.
+Año 2018 procesado exitosamente.
+Año 2019 procesado exitosamente.
+Año 2020 procesado exitosamente.
+Año 2021 procesado exitosamente.
+Año 2022 procesado exitosamente.
+Año 2023 procesado exitosamente.
+Año 2024 procesado exitosamente.
+Año 2025 procesado exitosamente.
+
+     Año  SOCS_Media_tha  SOCS_Min_tha  SOCS_Max_tha  SOCS_DesvStd  \
+0   2013      169.446262    114.376883    232.283334     23.133831   
+1   2014      171.005110    114.718249    232.283334     23.320132   
+2   2015      171.585748    114.505916    232.283334     24.120440   
+3   2016      170.706186    113.333966    232.283334     24.043393   
+4   2017      169.912435    113.936699    232.283334     25.452975   
+5   2018      167.708709    115.105416    232.283334     24.249324   
+6   2019      164.763562    114.969916    232.283334     26.474856   
+7   2020      168.510480    114.588016    232.283334     25.350852   
+8   2021      174.612238    113.861599    232.283334     24.151760   
+9   2022      171.722411    114.436449    232.283334     25.356397   
+10  2023      171.251886    114.210666    232.283334     25.643998   
+11  2024      181.884015    114.722083    232.283334     22.233914   
+12  2025      171.860779    114.576366    232.283334     26.270288   
+
+    SOCS_Total_Toneladas  
+0           1.915005e+08  
+1           1.946771e+08  
+2           1.971343e+08  
+3           1.968403e+08  
+4           1.894854e+08  
+5           1.836862e+08  
+6           1.867744e+08  
+7           1.864270e+08  
+8           1.983796e+08  
+9           1.972430e+08  
+10          1.966984e+08  
+11          2.084906e+08  
+12          1.936532e+08  
+
+=== CELDA 23 (exec=None) :: # --- 9. ANÁLISIS DE CORRELACIÓN SEGMENTADA POR COBERTURA Y MODELOS ALTERNATIVOS --- (CORR
+<IPython.core.display.HTML object>
+=== 1. MATRICES DE CORRELACIÓN DE PEARSON POR COBERTURA ===
+
+Correlación con el SOCS en [BOSQUE FORESTAL]:
+ - SR_B4: 0.1329
+ - SR_B5: -0.2065
+ - SR_B6: 0.0410
+ - NDVI: -0.1982
+ - LAI: -0.2131
+--------------------------------------------------
+Correlación con el SOCS en [MOSAICO DE AGRICULTURA Y PASTURA]:
+ - SR_B4: 0.5966
+ - SR_B5: -0.0691
+ - SR_B6: 0.5595
+ - NDVI: -0.5836
+ - LAI: -0.4329
+--------------------------------------------------
+
+=== 2. RENDIMIENTO DE MODELOS DE ML ALTERNATIVOS (LOOCV) ===
+
+Modelo: Gradient Boosting (GBR)
+  - R² de Validación Cruzada: 0.0454
+  - RMSE: 45.42 MgC/ha
+  - MAE: 38.68 MgC/ha
+--------------------------------------------------
+Modelo: Support Vector Regressor (SVR)
+  - R² de Validación Cruzada: 0.0169
+  - RMSE: 46.09 MgC/ha
+  - MAE: 36.47 MgC/ha
+--------------------------------------------------
+
+
+=== CELDA 24 (exec=None) :: # --- 10. ENTRENAMIENTO Y VALIDACIÓN DE RANDOM FOREST (SOLO RED Y LAI) ---
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DE VALIDACIÓN (MODELO ULTRA-SIMPLIFICADO: RED, LAI) ===
+R% (Coeficiente de Determinación): 0.6113
+RMSE (Error Cuadrático Medio): 30.0433 MgC/ha
+MAE (Error Medio Absoluto): 23.3711 MgC/ha
+
+
+[IMAGEN PNG]
+
+=== CELDA 25 (exec=None) :: # --- 11. ENTRENAMIENTO DE RANDOM FOREST SIMPLIFICADO (RED Y LAI) SEGMENTADO POR COBERTURA
+<IPython.core.display.HTML object>
+=== RENDIMIENTO DEL MODELO RF (RED + LAI) SEGMENTADO ===
+
+Modelo Segmentado [BOSQUE FORESTAL]:
+  - Coeficiente de Determinación (R²): 0.4460
+  - Error Cuadrático Medio (RMSE): 31.08 MgC/ha
+  - Error Medio Absoluto (MAE): 25.83 MgC/ha
+  - Número de muestras (n): 20
+------------------------------------------------------------
+Modelo Segmentado [MOSAICO DE AGRICULTURA Y PASTURA]:
+  - Coeficiente de Determinación (R²): 0.5806
+  - Error Cuadrático Medio (RMSE): 33.18 MgC/ha
+  - Error Medio Absoluto (MAE): 26.03 MgC/ha
+  - Número de muestras (n): 18
+------------------------------------------------------------
+
+[IMAGEN PNG]
+
+=== CELDA 28 (exec=None) :: # 1. Definición de la función Landsat de 13 Variables (Bands + DEM + SLOPE + LAI)
+<IPython.core.display.HTML object>
+[Tabla con valores individuales de los perfiles omitida]
+
+=== CELDA 29 (exec=None) :: # 2. GRÁFICO 1: MAPA DE CALOR (HEATMAP) DE CORRELACIÓN CORREGIDO
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 30 (exec=None) :: # 3. GRÁFICO 2: GRÁFICO POR PARES (PAIRPLOT) CORREGIDO
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 31 (exec=None) :: # 4. ENTRENAMIENTO Y VALIDACIÓN CRUZADA (LOOCV) DEL MODELO DE 13 VARIABLES CORREGIDO
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DEL MODELO GLOBAL DE 13 VARIABLES (LOOCV) ===
+R² de Validación Cruzada: 0.2075
+RMSE: 42.8996 MgC/ha
+MAE: 33.4936 MgC/ha
+Muestras evaluadas: n = 40
+
+
+=== CELDA 32 (exec=None) :: import pandas as pd
+<IPython.core.display.HTML object>
+=== TABLA COMPARATIVA DE RENDIMIENTO ===
+
+                  Enfoque         Cobertura/Estratificación      R²  \
+0      Global (RED + LAI)          Todas (Evaluado en n=38)  0.5986   
+1  Segmentado (RED + LAI)                   Bosque Forestal  0.4460   
+2  Segmentado (RED + LAI)  Mosaico de Agricultura y Pastura  0.5806   
+
+   RMSE (MgC/ha)  MAE (MgC/ha)  Muestras (n)  
+0        29.4531       22.8076            38  
+1        31.0779       25.8257            20  
+2        33.1809       26.0335            18  
+/tmp/ipykernel_1544/3278288840.py:86: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
+  ax.set_xticklabels(['Global\n(Completo)', 'Bosque\n(Segmentado)', 'Mosaico\n(Segmentado)'], rotation=0, fontsize=10)
+/tmp/ipykernel_1544/3278288840.py:86: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
+  ax.set_xticklabels(['Global\n(Completo)', 'Bosque\n(Segmentado)', 'Mosaico\n(Segmentado)'], rotation=0, fontsize=10)
+/tmp/ipykernel_1544/3278288840.py:86: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
+  ax.set_xticklabels(['Global\n(Completo)', 'Bosque\n(Segmentado)', 'Mosaico\n(Segmentado)'], rotation=0, fontsize=10)
+
+[IMAGEN PNG]
+
+=== CELDA 34 (exec=None) :: import numpy as np
+<IPython.core.display.HTML object>
+=== RENDIMIENTO DEL MODELO DE BOSQUE FORESTAL OPTIMIZADO ===
+R² de Validación Cruzada (LOOCV): -0.2070
+RMSE: 45.87 MgC/ha
+MAE: 40.16 MgC/ha
+Muestras evaluadas: n = 20
+
+[IMAGEN PNG]
+
+=== CELDA 36 (exec=None) :: import numpy as np
+<IPython.core.display.HTML object>
+Dataset cargado correctamente. Número de muestras válidas identificadas: n = 40
+
+
+=== CELDA 37 (exec=None) :: # 2. Ejecutar la Validación Cruzada Dejando Uno Fuera (LOOCV)
+<IPython.core.display.HTML object>
+=== MÉTRICAS DE VALIDACIÓN CRUZADA REAL (LOOCV) ===
+Coeficiente de Determinación (R²): 0.2318
+Error Cuadrático Medio (RMSE):     42.2364 MgC/ha
+Error Medio Absoluto (MAE):        32.6093 MgC/ha
+Sesgo (Bias):                      -1.9523 MgC/ha
+Correlación de Pearson (r):         0.4833
+Ratio de Desviación (RPD):         1.1409
+
+
+=== CELDA 38 (exec=None) :: # 4. Generación de Gráfica de Dispersión para la Tesis
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 39 (exec=None) :: # 5. Tabla Detallada de Predicción Individual por Perfil
+<IPython.core.display.HTML object>
+[Tabla de predicción individual por perfil omitida]
+
+=== CELDA 42 (exec=None) :: # Entrenar el clasificador final en Google Earth Engine para generación cartográfica
+<IPython.core.display.HTML object>
+Modelo final de producción entrenado en Google Earth Engine con éxito.
+Listo para exportar o visualizar el mapa continuo mediante 'socs_mapa_final'.
+
+
+=== CELDA 44 (exec=None) :: import geemap
+<IPython.core.display.HTML object>
+Map(center=[-8.704603781541481, -75.3553994416041], controls=(WidgetControl(options=['position', 'transparent_…
+
+=== CELDA 46 (exec=None) :: import ee
+<IPython.core.display.HTML object>
+¡Tarea de exportación iniciada con éxito en Earth Engine!
+Detalles de la exportación:
+ - Archivo destino: Google Drive -> GEE_SOCS_Tesis/SOCS_Irazola_2013_30m.tif
+ - ID de la Tarea: HTYJXC4EVBSJE6IDMXRXUED7
+ - Estado actual: READY
+
+Nota: Puedes monitorear el progreso en la consola de Earth Engine o refrescando task.status() en Python.
+
+
+=== CELDA 48 (exec=None) :: import ee
+<IPython.core.display.HTML object>
+¡Modelo de producción de 13 Variables (con LAI) entrenado con éxito!
+El nuevo mapa continuo 'socs_mapa_final_13v' está listo para ser exportado o visualizado.
+
+
+=== CELDA 50 (exec=None) :: import pandas as pd
+<IPython.core.display.HTML object>
+=== COMPARACIÓN DE MÉTRICAS DE RENDIMIENTO (LOOCV) ===
+
+                                    Modelo  R² (LOOCV)  RMSE (MgC/ha)
+0           Modelo Original (12 Variables)      0.2318        42.2364
+1  Modelo Expandido (13 Variables con LAI)      0.2075        42.8996
+[IMAGEN PNG]
+
+=== CELDA 52 (exec=None) :: import pandas as pd
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 54 (exec=None) :: import pandas as pd
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DEL MODELO ESPECTRAL PURO (SIN DEM, SLOPE, NDVI) ===
+R² de Validación Cruzada: 0.1222
+RMSE: 45.1479 MgC/ha
+MAE: 35.3928 MgC/ha
+Muestras evaluadas: n = 40
+
+                    Configuración del Modelo  R² (LOOCV)  RMSE (MgC/ha)  \
+0          12V (Original con DEM/SLOPE/NDVI)      0.2318        42.2364   
+1             13V (Con LAI + DEM/SLOPE/NDVI)      0.2075        42.8996   
+2  10V (Espectral Puro - Sin DEM/SLOPE/NDVI)      0.1222        45.1479   
+
+   MAE (MgC/ha)  
+0       32.6093  
+1       33.4936  
+2       35.3928  
+
+=== CELDA 55 (exec=None) :: # 5. Visualización de la Importancia de Variables en el modelo de 10 Variables
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 57 (exec=None) :: import pandas as pd
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DEL MODELO ESPECTRAL RECOMENDADO (7V) ===
+R² de Validación Cruzada (LOOCV): 0.1243
+RMSE: 45.0949 MgC/ha
+MAE: 35.3623 MgC/ha
+Muestras evaluadas: n = 40
+
+
+=== CELDA 58 (exec=None) :: # 4. Gráfica de Dispersión Observado vs Predicho (7V)
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 59 (exec=None) :: import ee
+<IPython.core.display.HTML object>
+¡Tarea de exportación (13V con LAI) iniciada con éxito en Earth Engine!
+Detalles de la exportación:
+ - Archivo destino: Google Drive -> GEE_SOCS_Tesis/SOCS_Irazola_2013_30m_13V.tif
+ - ID de la Tarea: VDNSETDNDGJC2LU2D2AOZRWH
+ - Estado actual: READY
+
+
+=== CELDA 60 (exec=None) :: import numpy as np
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DE VALIDACIÓN ===
+R² (Coeficiente de Determinación): 0.6717
+RMSE (Error Cuadrático Medio): 27.6100 MgC/ha
+MAE (Error Medio Absoluto): 20.9983 MgC/ha
+
+
+=== CELDA 61 (exec=None) :: # --- 2. GRÁFICO 1: DISPERSIÓN OBSERVADO VS PREDICHO ---
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 62 (exec=None) :: # --- 3. GRÁFICO 2: TENDENCIA TEMPORAL DEL SOCS (2013-2025) ---
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 63 (exec=None) :: # --- 6. COMPARACIÓN DEL CARBONO USANDO MAPBIOMAS PERÚ (COLECCIÓN 4) ---
+<IPython.core.display.HTML object>
+=== ESTADÍSTICAS DE CARBONO (SOCS) POR COBERTURA MAPBIOMAS ===
+
+                                  count        mean      median        std  \
+Cobertura                                                                    
+Bosque Forestal                      20  173.028500  185.480003  42.839155   
+Cuerpos de Agua                       1  277.690002  277.690002        NaN   
+Mosaico de Agricultura y Pastura     18  173.108333  192.180000  52.721951   
+Otra cobertura / No clasificado       1  185.929993  185.929993        NaN   
+
+                                         min         max  
+Cobertura                                                 
+Bosque Forestal                    77.639999  246.020004  
+Cuerpos de Agua                   277.690002  277.690002  
+Mosaico de Agricultura y Pastura   57.529999  238.830002  
+Otra cobertura / No clasificado   185.929993  185.929993  
+
+=== CELDA 64 (exec=None) :: # --- 7. VISUALIZACIÓN DE DISTRIBUCIÓN CON MAPBIOMAS PERÚ ---
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 65 (exec=None) :: # --- 8. GRÁFICO COMPARATIVO DE LA DESVIACIÓN ESTÁNDAR POR COBERTURA ---
+<IPython.core.display.HTML object>
+[IMAGEN PNG]
+
+=== CELDA 66 (exec=None) :: import scipy.stats as stats
+<IPython.core.display.HTML object>
+=== ANÁLISIS ESTADÍSTICO DE COMPARACIÓN ===
+
+Prueba de Normalidad (Shapiro-Wilk):
+ - Bosque Forestal: p-valor = 0.7762
+ - Mosaico de Agr. y Past.: p-valor = 0.1305
+
+Prueba t de Student (Paramétrica):
+ - p-valor = 0.9960
+Prueba de Mann-Whitney U (No Paramétrica):
+ - p-valor = 0.6931
+
+CONCLUSIÓN: NO existen diferencias estadísticamente significativas (p >= 0.05) en el SOCS entre Bosque Forestal y el Mosaico de Agricultura/Pastura en este conjunto de muestras.
